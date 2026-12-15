@@ -825,6 +825,206 @@ p:last-child {
   font-weight: 500;
 }
 
+/* Octagon Film Room (YouTube Highlight Cinema) */
+.section-cinema {
+  background:
+    radial-gradient(ellipse 65% 55% at 25% 42%, rgba(225, 6, 0, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 80% 35%, rgba(212, 175, 55, 0.08) 0%, transparent 65%),
+    var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.cinema-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+
+.cinema-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cinema-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background-color: #09090d;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(225, 6, 0, 0.14);
+  overflow: hidden;
+}
+
+.cinema-facade {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  display: block;
+  text-align: left;
+  overflow: hidden;
+}
+
+.cinema-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.84) contrast(1.06);
+  transition: transform 500ms var(--ease-out), filter 300ms var(--ease-out);
+}
+
+.cinema-facade:hover .cinema-poster {
+  transform: scale(1.03);
+  filter: brightness(0.95) contrast(1.08);
+}
+
+.cinema-facade-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 6, 8, 0.18) 0%, rgba(6, 6, 8, 0.12) 45%, rgba(6, 6, 8, 0.86) 100%);
+  pointer-events: none;
+}
+
+.cinema-play-crest {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-color: rgba(225, 6, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 42px rgba(225, 6, 0, 0.55);
+  transition: transform 200ms var(--ease-out), background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.cinema-facade:hover .cinema-play-crest {
+  transform: translate(-50%, -50%) scale(1.08);
+  background-color: var(--accent-hover);
+  box-shadow: 0 16px 52px rgba(225, 6, 0, 0.72);
+}
+
+.cinema-play-icon {
+  width: 0;
+  height: 0;
+  margin-left: 5px;
+  border-style: solid;
+  border-width: 13px 0 13px 22px;
+  border-color: transparent transparent transparent #ffffff;
+}
+
+.cinema-facade-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cinema-channel {
+  font-size: var(--text-sm);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.cinema-duration {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cinema-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.cinema-meta h3 {
+  margin-bottom: 0.45rem;
+}
+
+.cinema-meta p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.cinema-queue {
+  border-top: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.queue-item {
+  width: 100%;
+  padding: 0.9rem 0.75rem;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: center;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.queue-item:hover {
+  background-color: rgba(245, 243, 239, 0.04);
+}
+
+.queue-item.is-active {
+  background-color: rgba(225, 6, 0, 0.1);
+  border-left-color: var(--accent);
+}
+
+.queue-thumb-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #14141b;
+  border: 1px solid var(--border);
+}
+
+.queue-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms var(--ease-out);
+}
+
+.queue-item:hover .queue-thumb {
+  transform: scale(1.05);
+}
+
+.queue-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.queue-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.queue-sub {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
 /* Full Fight Card Matrix with Real Fighter Portraits */
 .card-header-row {
   display: flex;
@@ -1050,7 +1250,8 @@ p:last-child {
 @media (max-width: 960px) {
   .editorial-grid,
   .editorial-grid-reverse,
-  .spotlight-split {
+  .spotlight-split,
+  .cinema-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -21,7 +21,7 @@
       <nav class="site-nav" aria-label="주요 섹션 이동">
         <a href="#main-event">메인 이벤트</a>
         <a href="#co-main">코메인 이벤트</a>
-        <a href="#spotlight">헤비급 설욕전</a>
+        <a href="#highlights">하이라이트</a>
         <a href="#fight-card">전체 대진표</a>
         <a href="#schedule">대회 일정</a>
       </nav>
@@ -426,7 +426,40 @@
       </div>
     </section>
 
-    <!-- SECTION 4: FULL FIGHT CARD MATRIX -->
+    <!-- SECTION 4: OCTAGON FILM ROOM (YOUTUBE HIGHLIGHTS CINEMA) -->
+    <section id="highlights" class="section section-cinema">
+      <div class="container">
+        <div class="card-header-row reveal">
+          <div>
+            <h2>옥타곤을 뒤흔든 결정적 순간들</h2>
+            <p class="section-subtext">UFC 공식 채널 및 주요 하이라이트로 출전 선수들의 결정적인 장면을 바로 감상하세요.</p>
+          </div>
+          <div class="segmented-control" role="tablist" aria-label="하이라이트 영상 필터">
+            <button type="button" role="tab" class="seg-tab is-active" aria-selected="true" data-video-filter="all">전체 6편</button>
+            <button type="button" role="tab" class="seg-tab" aria-selected="false" data-video-filter="main">메인 이벤트</button>
+            <button type="button" role="tab" class="seg-tab" aria-selected="false" data-video-filter="co">코메인 & 헤비급</button>
+          </div>
+        </div>
+
+        <div class="cinema-layout reveal">
+          <div class="cinema-stage-wrap">
+            <div class="cinema-stage" id="cinema-stage">
+              <!-- Active YouTube facade or live iframe rendered by app.js -->
+            </div>
+            <div class="cinema-meta" id="cinema-meta" aria-live="polite">
+              <h3 id="cinema-title"></h3>
+              <p id="cinema-desc"></p>
+            </div>
+          </div>
+
+          <aside class="cinema-queue" id="cinema-queue" aria-label="선수별 하이라이트 재생 목록">
+            <!-- Populated by app.js -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FULL FIGHT CARD MATRIX -->
     <section id="fight-card" class="section section-surface">
       <div class="container">
         <div class="card-header-row reveal">

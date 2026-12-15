@@ -174,7 +174,170 @@
     });
   });
 
-  /* 5. Official UFC 336 9-Bout Fight Card Data with Real UFC Cutout Portraits */
+  /* 5. Octagon Film Room (YouTube Highlight Cinema) */
+  const videos = [
+    {
+      id: 'iiWJvruy2ek',
+      category: 'main',
+      title: 'UFC 336 공식 프리뷰: 반 대 캅 & 프라테스 대 모랄레스',
+      channel: 'UFC on Paramount+',
+      duration: '5:50',
+      desc: '토론토 더블 타이틀전을 앞두고 조슈아 반과 마넬 캅, 카를로스 프라테스와 마이클 모랄레스의 핵심 서사를 한눈에 짚어봅니다.'
+    },
+    {
+      id: 'lCitiDouBPs',
+      category: 'main',
+      title: '조슈아 반 대 알렉산드레 판토자: 왕좌의 타임라인',
+      channel: 'UFC 공식 채널',
+      duration: '5:10',
+      desc: '2000년대생 최초 UFC 챔피언 조슈아 반이 전 챔피언 판토자를 꺾고 플라이급 정상에 오른 결정적 여정을 담았습니다.'
+    },
+    {
+      id: 'D4sVAEYMVyk',
+      category: 'main',
+      title: '마넬 캅의 번개 같은 사우스포 타격 피니시',
+      channel: 'INSIDE THE FIGHT',
+      duration: '2:55',
+      desc: '15KO를 자랑하는 저격수 마넬 캅이 폭발적인 스피드와 카운터 펀치로 상대를 무너뜨리는 하이라이트입니다.'
+    },
+    {
+      id: '4JHLdBsS4lI',
+      category: 'co',
+      title: '카를로스 프라테스 UFC 전 경기 녹아웃 모음',
+      channel: 'UFC 공식 채널',
+      duration: '15:18',
+      desc: '브라질 파이팅 너즈의 간판 타격가 카를로스 프라테스가 옥타곤에서 터뜨린 날카로운 무에타이 KO 장면 모음입니다.'
+    },
+    {
+      id: '2_cZdXZo4Gs',
+      category: 'co',
+      title: '아무도 막지 못한 19승 무패 괴물, 마이클 모랄레스',
+      channel: 'UFC 공식 채널',
+      duration: '1:15:46',
+      desc: '201cm 리치와 압도적 피지컬로 웰터급 정상을 향해 돌진하는 에콰도르 무패 신성 마이클 모랄레스의 경기 모음입니다.'
+    },
+    {
+      id: 'SBl9PB2kq3s',
+      category: 'co',
+      title: '올림픽 금메달리스트 게이블 스티븐슨의 옥타곤 입성기',
+      channel: 'UFC on Paramount+',
+      duration: '12:35',
+      desc: '도쿄 올림픽 레슬링 금메달리스트 게이블 스티븐슨이 헤비급에서 보여준 압도적인 데뷔전과 가능성을 조명합니다.'
+    }
+  ];
+
+  const cinemaStageEl = document.getElementById('cinema-stage');
+  const cinemaTitleEl = document.getElementById('cinema-title');
+  const cinemaDescEl = document.getElementById('cinema-desc');
+  const cinemaQueueEl = document.getElementById('cinema-queue');
+
+  let activeVideoFilter = 'all';
+  let activeVideoId = videos[0].id;
+
+  const mountVideoIframe = (video) => {
+    if (!cinemaStageEl) return;
+    cinemaStageEl.innerHTML = `
+      <iframe
+        class="cinema-iframe"
+        src="https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0"
+        title="${video.title}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    `;
+  };
+
+  const renderCinemaStage = (video, autoPlay = false) => {
+    if (!cinemaStageEl || !video) return;
+    if (cinemaTitleEl) cinemaTitleEl.textContent = video.title;
+    if (cinemaDescEl) cinemaDescEl.textContent = video.desc;
+
+    if (autoPlay) {
+      mountVideoIframe(video);
+      return;
+    }
+
+    cinemaStageEl.innerHTML = `
+      <button type="button" class="cinema-facade" aria-label="${video.title} 영상 재생">
+        <img
+          class="cinema-poster"
+          src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg"
+          alt="${video.title}"
+          referrerpolicy="no-referrer"
+        />
+        <div class="cinema-facade-scrim"></div>
+        <span class="cinema-play-crest" aria-hidden="true">
+          <span class="cinema-play-icon"></span>
+        </span>
+        <div class="cinema-facade-caption">
+          <span class="cinema-channel">${video.channel}</span>
+          <span class="cinema-duration">${video.duration}</span>
+        </div>
+      </button>
+    `;
+
+    const facadeBtn = cinemaStageEl.querySelector('.cinema-facade');
+    if (facadeBtn) {
+      facadeBtn.addEventListener('click', () => mountVideoIframe(video));
+    }
+  };
+
+  const renderCinemaQueue = () => {
+    if (!cinemaQueueEl) return;
+    const filtered = activeVideoFilter === 'all' ? videos : videos.filter((v) => v.category === activeVideoFilter);
+    if (!filtered.some((v) => v.id === activeVideoId) && filtered.length > 0) {
+      activeVideoId = filtered[0].id;
+      renderCinemaStage(filtered[0], false);
+    }
+
+    cinemaQueueEl.innerHTML = '';
+    filtered.forEach((video) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `queue-item${video.id === activeVideoId ? ' is-active' : ''}`;
+      btn.setAttribute('aria-pressed', String(video.id === activeVideoId));
+      btn.innerHTML = `
+        <span class="queue-thumb-wrap">
+          <img
+            class="queue-thumb"
+            src="https://i.ytimg.com/vi/${video.id}/mqdefault.jpg"
+            alt="${video.title}"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+        </span>
+        <span class="queue-info">
+          <span class="queue-title">${video.title}</span>
+          <span class="queue-sub">${video.channel} · ${video.duration}</span>
+        </span>
+      `;
+      btn.addEventListener('click', () => {
+        activeVideoId = video.id;
+        renderCinemaStage(video, true);
+        renderCinemaQueue();
+      });
+      cinemaQueueEl.appendChild(btn);
+    });
+  };
+
+  renderCinemaStage(videos[0], false);
+  renderCinemaQueue();
+
+  const videoFilterButtons = document.querySelectorAll('[data-video-filter]');
+  videoFilterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeVideoFilter = btn.getAttribute('data-video-filter') || 'all';
+      videoFilterButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderCinemaQueue();
+    });
+  });
+
+  /* 6. Official UFC 336 9-Bout Fight Card Data with Real UFC Cutout Portraits */
   const fights = [
     {
       tier: 'main',
